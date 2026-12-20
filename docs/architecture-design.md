@@ -41,7 +41,7 @@ Taniwha is a Phoenix application that wraps rtorrent's SCGI/XML-RPC interface be
 | Static analysis | Dialyxir (Dialyzer) | latest |
 | Testing | ExUnit + Mox | (OTP built-in + latest) |
 | Containerisation | Docker (multi-stage build) | — |
-| CI/CD | GitHub Actions → GHCR → SSH pull | — |
+| CI/CD | GitHub Actions → Coolify | - |
 
 ---
 
@@ -716,21 +716,19 @@ Returning 200 in both cases keeps load balancers and process supervisors happy. 
 
 ## 17. Deployment architecture
 
-**Production deployment:** Docker image built via multi-stage Dockerfile, pushed to GitHub Container Registry (ghcr.io), pulled to an Ubuntu server via SSH. rtorrent runs on the same machine — its Unix socket is mounted into the container as a volume.
+**Production deployment:** once CI passes on `main`, GitHub Actions asks Coolify to deploy. Coolify builds the multi-stage Dockerfile on the server and runs the container behind its Traefik proxy, with no port published on the host. rtorrent runs on the same machine, and the directory of its Unix socket is mounted into the container. The settings are in [`server-setup.md`](server-setup.md).
 
 ```
-┌─────────────────────────────────────────┐
-│  Ubuntu Server                          │
-│                                         │
-│  ┌──────────────┐   ┌───────────────┐   │
-│  │  rtorrent    │   │  Taniwha      │   │
-│  │              │   │  (Docker)     │   │
-│  │  rpc.socket ─┼───┼→ /rpc.socket  │   │
-│  │              │   │  :4000        │   │
-│  └──────────────┘   └───────────────┘   │
-│                          ↑              │
-│                     docker run          │
-│                     -v /path/to/rpc.socket:/rpc.socket │
-│                     -p 4000:4000        │
-└─────────────────────────────────────────┘
+┌──────────────────────────────────────────────────┐
+│  Ubuntu server                                   │
+│                                                  │
+│  ┌────────────────────┐   ┌───────────────────┐  │
+│  │  rtorrent          │   │  Taniwha          │  │
+│  │  /var/run/driky/ ──┼───┼→ /var/run/        │  │
+│  │    .rtorrent.sock  │   │    rtorrent/      │  │
+│  └────────────────────┘   │  :4000            │  │
+│                           └───────────────────┘  │
+│                                    ↑             │
+│                           Traefik (Coolify) :443 │
+└──────────────────────────────────────────────────┘
 ```

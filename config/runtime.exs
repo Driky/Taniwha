@@ -26,7 +26,7 @@ config :taniwha, TaniwhaWeb.Endpoint,
 # Data directory for the encrypted credential store.
 # Only set when TANIWHA_DATA_DIR is present so that env-specific configs
 # (e.g. config/test.exs) are not overridden when the var is absent.
-# Mount a persistent volume at TANIWHA_DATA_DIR in Docker/systemd deployments.
+# Mount a persistent volume at TANIWHA_DATA_DIR in Docker deployments.
 # Default when unset: /data/taniwha (hardcoded in CredentialStore.init/1).
 # WARNING: rotating SECRET_KEY_BASE makes the credential file unreadable —
 # delete credentials.enc and re-create users after a key rotation.

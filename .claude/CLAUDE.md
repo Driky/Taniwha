@@ -35,7 +35,7 @@ When working on Taniwha, add 🖋️ to STARTER_CHARACTER emojis. Make sure ther
 | Static analysis | Dialyxir | latest |
 | Testing | ExUnit + Mox | — |
 | Container | Docker (multi-stage build) | — |
-| CI/CD | GitHub Actions → GHCR → SSH deploy | — |
+| CI/CD | GitHub Actions → Coolify | - |
 
 ## Project structure
 

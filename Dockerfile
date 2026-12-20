@@ -45,8 +45,9 @@ FROM debian:bookworm-slim AS runtime
 # - libssl3: OpenSSL shared library (not headers)
 # - libncurses6: Erlang terminal detection
 # - locale: prevents Erlang string module falling back to ASCII
+# - curl: Coolify runs its health check inside the container with it
 RUN apt-get update -y && \
-    apt-get install -y --no-install-recommends libssl3 libncurses6 locales && \
+    apt-get install -y --no-install-recommends libssl3 libncurses6 locales curl && \
     apt-get clean && rm -rf /var/lib/apt/lists/* && \
     sed -i '/en_US.UTF-8/s/^# //g' /etc/locale.gen && \
     locale-gen
@@ -71,10 +72,10 @@ COPY --from=builder --chown=taniwha:taniwha /app/_build/prod/rel/taniwha ./
 USER taniwha
 
 # PHX_SERVER=true tells runtime.exs to enable the HTTP server
-# SECRET_KEY_BASE and PHX_HOST must be provided at runtime via --env-file
+# SECRET_KEY_BASE and PHX_HOST must be provided at runtime (see docs/server-setup.md)
 ENV PHX_SERVER=true
 
-# OpenTelemetry — all optional; set in .env for production.
+# OpenTelemetry: all optional; set in Coolify for production.
 # OTEL_SERVICE_NAME          Service name shown in traces (default: "taniwha")
 # OTEL_EXPORTER_OTLP_ENDPOINT  OTLP collector URL (default: http://localhost:4318)
 # OTEL_EXPORTER_OTLP_PROTOCOL  "http_protobuf" or "grpc" (default: http_protobuf)

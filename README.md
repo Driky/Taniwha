@@ -87,4 +87,4 @@ mix format --check-formatted && mix credo --strict && mix dialyzer && mix test
 - [`docs/architecture-design.md`](docs/architecture-design.md) — Layer breakdown, supervision tree, RPC command reference
 - [`docs/websocket-api.md`](docs/websocket-api.md) — WebSocket protocol, topics, events, REST API
 - [`docs/observability.md`](docs/observability.md) — OTel spans, metrics, logging, backend configuration
-- [`docs/server-setup.md`](docs/server-setup.md) — Production deployment, Docker, systemd, OTEL setup
+- [`docs/server-setup.md`](docs/server-setup.md): Production deployment with Coolify, OTEL setup
