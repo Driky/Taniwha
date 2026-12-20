@@ -36,6 +36,6 @@ jobs:
         env:
           COOLIFY_URL: https://coolify.driky.lol
           COOLIFY_TOKEN: ${{ secrets.COOLIFY_DEPLOY_TOKEN }}
-          APP_UUID: APP_UUID_PLACEHOLDER
+          APP_UUID: hp1ibxdgvectb6rivrx2pz9s
           HEALTH_URL: https://taniwha.driky.lol/health
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
