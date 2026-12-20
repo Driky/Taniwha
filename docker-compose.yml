@@ -1,5 +1,5 @@
 # Dev environment only — not used in production.
-# The production image is built by CI and managed by systemd on the server.
+# In production, Coolify builds the Dockerfile and runs the image (docs/server-setup.md).
 services:
   app:
     build:
